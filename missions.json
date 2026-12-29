@@ -1,0 +1,57 @@
+{
+  "updatedAt": "2026-12-29",
+  "weeklyEnd": "1799010000000",
+  "fish": [
+    {
+      "name": "シマドジョウ",
+      "slug": "spined_loach",
+      "required": 3
+    },
+    {
+      "name": "ナマズ",
+      "slug": "catfish",
+      "required": 3
+    },
+    {
+      "name": "ポルカドットスティングレイ",
+      "slug": "polka_dot_stingray",
+      "required": 1
+    },
+    {
+      "name": "オオクチユゴイ",
+      "alias": "オオクチュゴイ",
+      "slug": "barred_flagtail",
+      "required": 2
+    },
+    {
+      "name": "フクロウナギ",
+      "slug": "pelican_eel",
+      "required": 2
+    },
+    {
+      "name": "レッドテールキャットフィッシュ",
+      "slug": "redtail_catfish",
+      "required": 2
+    },
+    {
+      "name": "ドジョウ",
+      "slug": "loach",
+      "required": 3
+    },
+    {
+      "name": "オイカワ",
+      "slug": "pale_chub",
+      "required": 3
+    },
+    {
+      "name": "バタフライフィッシュ",
+      "slug": "african_butterflyfish",
+      "required": 1
+    },
+    {
+      "name": "チンアナゴ",
+      "slug": "spotted_garden_eel",
+      "required": 2
+    }
+  ]
+}
