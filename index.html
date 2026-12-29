@@ -17,7 +17,7 @@
 .filter-tag:hover{border-color:var(--mint)}.filter-tag[aria-pressed="true"]{background:#78dfc3;color:#102c35;border-color:#78dfc3;font-weight:750}
 .filter-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.reset-filter{border:1px solid #54727a;background:transparent;color:#c8dedb;border-radius:9px;padding:7px 11px;cursor:pointer}.filter-count{font-size:12px;color:#b5d0cf}
 .filter-results{max-width:680px;margin:0 auto 18px;display:grid;gap:7px}.result-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border:1px solid #2b4c57;background:#15323c;color:var(--text);padding:11px 14px;border-radius:12px;cursor:pointer}.result-item:hover{border-color:var(--mint);background:#1b3d47}.result-item small{color:var(--muted);font-size:11px}.result-empty{padding:16px;text-align:center;color:var(--muted);border:1px dashed #45636a;border-radius:12px;font-size:13px}
-.detail-toolbar{display:flex;align-items:center;justify-content:flex-start;margin-bottom:14px}.back-fish{border:1px solid #54727a;background:#1b3a45;color:#d9eeeb;border-radius:10px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer}.back-fish:hover{border-color:var(--mint);background:#214752}.rare-badge[hidden]{display:none}.rare-badge{display:inline-flex;align-items:center;margin:5px 0 0 7px;padding:3px 9px;border:1px solid #c58c45;border-radius:999px;background:#593f20;color:#ffe0a3;font-size:11px;font-weight:750;vertical-align:middle}.mission-badge[hidden]{display:none}.mission-badge{display:inline-flex;align-items:center;margin:5px 0 0 7px;padding:3px 9px;border:1px solid #58bda5;border-radius:999px;background:#173f3a;color:#aaf2dc;font-size:11px;font-weight:750;vertical-align:middle}.rare-filter-tag{border-color:#a7793e}.rare-filter-tag[aria-pressed="true"]{background:#f3cc7a;color:#38270d;border-color:#f3cc7a}
+.detail-toolbar{display:flex;align-items:center;justify-content:flex-start;margin-bottom:14px}.back-fish{border:1px solid #54727a;background:#1b3a45;color:#d9eeeb;border-radius:10px;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer}.back-fish:hover{border-color:var(--mint);background:#214752}.rare-badge[hidden]{display:none}.rare-badge{display:inline-flex;align-items:center;margin:5px 0 0 7px;padding:3px 9px;border:1px solid #c58c45;border-radius:999px;background:#593f20;color:#ffe0a3;font-size:11px;font-weight:750;vertical-align:middle}.mission-badge[hidden]{display:none}.mission-badge{display:inline-flex;align-items:center;margin:5px 0 0 7px;padding:3px 9px;border:1px solid #58bda5;border-radius:999px;background:#173f3a;color:#aaf2dc;font-size:11px;font-weight:750;vertical-align:middle}.rare-filter-tag{border-color:#a7793e}.rare-filter-tag[aria-pressed="true"]{background:#f3cc7a;color:#38270d;border-color:#f3cc7a}.mission-filter-tag{border-color:#58bda5}.mission-filter-tag[aria-pressed="true"]{background:#78dfc3;color:#102c35;border-color:#78dfc3}
 </style></head><body>
 <div class="wrap"><header class="hero"><div class="mark">🐟</div><h1>魚図鑑</h1><div class="sub">さ部みなと · 天気と釣れる場所を検索</div><div class="count">登録データ <b id="total"></b> 種</div></header>
 <main class="layout"><div class="searchbox"><label class="searchlabel" for="query">魚の名前で検索</label><div class="inputrow"><span class="glass">⌕</span><input id="query" type="search" autocomplete="off" placeholder="魚の名前を入力"><button class="clear" id="clear" type="button">クリア</button></div><div class="suggestions" id="suggestions" role="listbox" hidden></div></div>
@@ -44,16 +44,16 @@ const weatherOrder=['晴れ','雨','雷雨','嵐','強風','虹','虹(晴れ)','
 const placeOrder=['漁船','海','池','川','田んぼ','用水路'];
 const allWeather=[...new Set(fishData.flatMap(f=>f.conditions.map(c=>c.weather)))].sort((a,b)=>{const ai=weatherOrder.indexOf(a),bi=weatherOrder.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b,'ja')});
 const rareFish=new Set(['バタフライフィッシュ','ウーパールーパー','デメニギス','ウバザメ','オニボウズギス','デンキウナギ','リーフィーシードラゴン','ニシキテグリ','メガマウス','ミズクラゲ','ノーザンパイク','リュウグウノツカイ','オレンジラフィー','ポルカドットスティングレイ','アカヤガラ','レッドハンドフィッシュ','ハナヒゲウツボ','サケガシラ','オニキンメ','アカグツ','ホウライエソ','エレファントノーズ']);
-const selectedWeather=new Set(),selectedPlaces=new Set(),selectedRare=new Set();
+const selectedWeather=new Set(),selectedPlaces=new Set(),selectedKinds=new Set();
 let weeklyMissionNames=new Set();
-fetch('./missions.json? v=1'.replace(' ',''),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('missions.json load failed');return r.json()}).then(data=>{weeklyMissionNames=new Set((data.fish||[]).flatMap(f=>[f.name,f.alias].filter(Boolean)));const current=document.getElementById('fishname').textContent;if(current)document.getElementById('missionBadge').hidden=!weeklyMissionNames.has(current)}).catch(err=>console.warn('週間ミッション情報を読み込めませんでした',err));
+fetch('./missions.json? v=1'.replace(' ',''),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('missions.json load failed');return r.json()}).then(data=>{weeklyMissionNames=new Set((data.fish||[]).flatMap(f=>[f.name,f.alias].filter(Boolean)));const current=document.getElementById('fishname').textContent;if(current)document.getElementById('missionBadge').hidden=!weeklyMissionNames.has(current);renderFiltered()}).catch(err=>console.warn('週間ミッション情報を読み込めませんでした',err));
 let matches=[],active=-1,fishHistory=[];
 function makeTags(container,values,selected,group){
  container.innerHTML='';
  for(const value of values){const b=document.createElement('button');b.type='button';b.className='filter-tag';b.textContent=value;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{if(selected.has(value))selected.delete(value);else selected.add(value);b.setAttribute('aria-pressed',String(selected.has(value)));renderFiltered()});container.appendChild(b)}
 }
 function matchesFilters(f){
- if(selectedRare.size&&!rareFish.has(f.name))return false;
+ if(selectedKinds.size&&!([...selectedKinds].some(kind=>kind==='レア'&&rareFish.has(f.name)||kind==='今週のミッション'&&weeklyMissionNames.has(f.name))))return false;
  if(!selectedWeather.size&&!selectedPlaces.size)return true;
  // 天気と場所を別々に集計せず、必ず同じ条件行の組み合わせで判定する。
  return f.conditions.some(c=>{
@@ -69,13 +69,13 @@ function normalizeFishQuery(value){
 function getFiltered(){const q=normalizeFishQuery(input.value.trim());return fishData.filter(f=>matchesFilters(f)&&(!q||normalizeFishQuery(f.name).includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'ja'))}
 function renderFiltered(){
  const list=getFiltered();filterCount.textContent=`${list.length} / ${fishData.length} 種を表示`;
- const hasActive=!!(selectedWeather.size||selectedPlaces.size||selectedRare.size||input.value.trim());
+ const hasActive=!!(selectedWeather.size||selectedPlaces.size||selectedKinds.size||input.value.trim());
  if(hasActive)empty.style.display='none';else if(!detail.classList.contains('show'))empty.style.display='block';
  filterResults.innerHTML='';
- if(!selectedWeather.size&&!selectedPlaces.size&&!selectedRare.size&&!input.value.trim()){filterResults.style.display='none';return}
+ if(!selectedWeather.size&&!selectedPlaces.size&&!selectedKinds.size&&!input.value.trim()){filterResults.style.display='none';return}
  filterResults.style.display='grid';
  if(!list.length){const e=document.createElement('div');e.className='result-empty';e.textContent='条件に一致する魚が見つかりません。タグの組み合わせを変えてみてね。';filterResults.appendChild(e);return}
- list.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='result-item';const name=document.createElement('span');name.textContent='🐟 '+f.name;const info=document.createElement('small');info.textContent=rareFish.has(f.name)?`★ レア · 条件 ${f.conditions.length} 件`:`条件 ${f.conditions.length} 件`;b.append(name,info);b.addEventListener('click',()=>showFish(f));filterResults.appendChild(b)});
+ list.forEach(f=>{const b=document.createElement('button');b.type='button';b.className='result-item';const name=document.createElement('span');name.textContent='🐟 '+f.name;const info=document.createElement('small');const kindLabels=[rareFish.has(f.name)?'★ レア':'',weeklyMissionNames.has(f.name)?'🎯 今週のミッション':''].filter(Boolean);info.textContent=(kindLabels.length?kindLabels.join(' · ')+' · ':'')+`条件 ${f.conditions.length} 件`;b.append(name,info);b.addEventListener('click',()=>showFish(f));filterResults.appendChild(b)});
 }
 function hideSuggestions(){suggestions.hidden=true;suggestions.innerHTML='';active=-1}
 function showFish(f,addHistory=true){
@@ -95,11 +95,11 @@ function showFish(f,addHistory=true){
 function update(){const q=input.value.trim();hideSuggestions();renderFiltered();if(!q){if(!selectedWeather.size&&!selectedPlaces.size&&!selectedRare.size){detail.classList.remove('show');empty.style.display='block'}return}
  matches=getFiltered().slice(0,10);if(!matches.length){detail.classList.remove('show');empty.style.display='block';empty.innerHTML='<div class="big">🐟</div><b>該当する魚が見つかりません</b><div style="font-size:13px;margin-top:7px">別の名前やタグの組み合わせで試してね。</div>';return}
  empty.style.display='none';suggestions.innerHTML='';matches.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.className='suggestion';b.setAttribute('role','option');b.innerHTML='<span class="fishicon">🐟</span><span></span><span class="hint">候補を表示 ›</span>';b.children[1].textContent=f.name;b.addEventListener('click',()=>showFish(f));suggestions.appendChild(b)});suggestions.hidden=false;}
-makeTags(weatherFilters,allWeather,selectedWeather,'weather');makeTags(placeFilters,placeOrder,selectedPlaces,'place');makeTags(document.getElementById('rareFilters'),['レア'],selectedRare,'rare');
-for(const b of document.querySelectorAll('#rareFilters .filter-tag'))b.classList.add('rare-filter-tag');
+makeTags(weatherFilters,allWeather,selectedWeather,'weather');makeTags(placeFilters,placeOrder,selectedPlaces,'place');makeTags(document.getElementById('rareFilters'),['レア','今週のミッション'],selectedKinds,'kind');
+for(const b of document.querySelectorAll('#rareFilters .filter-tag')){if(b.textContent==='レア')b.classList.add('rare-filter-tag');else b.classList.add('mission-filter-tag')}
 const backFish=document.getElementById('backFish');
 backFish.addEventListener('click',()=>{const previous=fishHistory.pop();if(previous)showFish(previous,false);});
-document.getElementById('resetFilters').addEventListener('click',()=>{selectedWeather.clear();selectedPlaces.clear();selectedRare.clear();for(const b of document.querySelectorAll('.filter-tag'))b.setAttribute('aria-pressed','false');renderFiltered();update()});
+document.getElementById('resetFilters').addEventListener('click',()=>{selectedWeather.clear();selectedPlaces.clear();selectedKinds.clear();for(const b of document.querySelectorAll('.filter-tag'))b.setAttribute('aria-pressed','false');renderFiltered();update()});
 input.addEventListener('input',update);input.addEventListener('keydown',e=>{if(suggestions.hidden)return;if(e.key==='ArrowDown'){e.preventDefault();active=Math.min(active+1,matches.length-1)}else if(e.key==='ArrowUp'){e.preventDefault();active=Math.max(active-1,0)}else if(e.key==='Enter'){e.preventDefault();if(active>=0)showFish(matches[active]);else if(matches.length===1)showFish(matches[0])}else if(e.key==='Escape')hideSuggestions();[...suggestions.children].forEach((el,i)=>el.classList.toggle('active',i===active))});
 clear.addEventListener('click',()=>{input.value='';hideSuggestions();fishHistory=[];document.getElementById('backFish').hidden=true;detail.classList.remove('show');empty.style.display='block';empty.innerHTML='<div class="big">🔎</div><b>魚の名前を入力してね</b><div style="font-size:13px;margin-top:7px">入力すると魚の候補が表示されるよ。</div>';renderFiltered();input.focus()});
 document.addEventListener('click',e=>{if(!e.target.closest('.searchbox'))hideSuggestions()});
