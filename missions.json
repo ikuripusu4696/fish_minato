@@ -19,9 +19,9 @@
     },
     {
       "name": "オオクチユゴイ",
-      "alias": "オオクチュゴイ",
       "slug": "barred_flagtail",
-      "required": 2
+      "required": 2,
+      "alias": "オオクチュゴイ"
     },
     {
       "name": "フクロウナギ",
