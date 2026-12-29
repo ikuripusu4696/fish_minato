@@ -1,31 +1,31 @@
 {
   "updatedAt": "2026-12-30",
-  "dailyEnd": "1798578000000",
+  "dailyEnd": "1798664400000",
   "weeklyEnd": "1799010000000",
   "daily": [
     {
-      "name": "ツチフキ",
-      "slug": "japanese_gudgeon",
-      "required": 3
-    },
-    {
-      "name": "ニジマス",
-      "slug": "rainbow_trout",
+      "name": "クラウンローチ",
+      "slug": "clown_loach",
       "required": 2
     },
     {
-      "name": "パールグラミー",
-      "slug": "pearl_gourami",
-      "required": 2
-    },
-    {
-      "name": "タナゴ",
-      "slug": "bitterling",
+      "name": "タモロコ",
+      "slug": "common_moroko",
       "required": 3
     },
     {
-      "name": "サワラ",
-      "slug": "japanese_spanish_mackerel",
+      "name": "シイラ",
+      "slug": "mahi_mahi",
+      "required": 1
+    },
+    {
+      "name": "カワヤツメ",
+      "slug": "japanese_lamprey",
+      "required": 2
+    },
+    {
+      "name": "ヒラメ",
+      "slug": "left_eyes_flounder",
       "required": 1
     }
   ],
