@@ -1,7 +1,35 @@
 {
   "updatedAt": "2026-12-29",
+  "dailyEnd": "1798578000000",
   "weeklyEnd": "1799010000000",
-  "fish": [
+  "daily": [
+    {
+      "name": "ツチフキ",
+      "slug": "japanese_gudgeon",
+      "required": 3
+    },
+    {
+      "name": "ニジマス",
+      "slug": "rainbow_trout",
+      "required": 2
+    },
+    {
+      "name": "パールグラミー",
+      "slug": "pearl_gourami",
+      "required": 2
+    },
+    {
+      "name": "タナゴ",
+      "slug": "bitterling",
+      "required": 3
+    },
+    {
+      "name": "サワラ",
+      "slug": "japanese_spanish_mackerel",
+      "required": 1
+    }
+  ],
+  "weekly": [
     {
       "name": "シマドジョウ",
       "slug": "spined_loach",
