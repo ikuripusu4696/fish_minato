@@ -1,32 +1,32 @@
 {
-  "updatedAt": "2026-12-30",
-  "dailyEnd": "1798664400000",
+  "updatedAt": "2026-12-31",
+  "dailyEnd": "1798750800000",
   "weeklyEnd": "1799010000000",
   "daily": [
     {
-      "name": "クラウンローチ",
-      "slug": "clown_loach",
-      "required": 2
+      "name": "レッドテールキャットフィッシュ",
+      "slug": "redtail_catfish",
+      "required": 1
     },
     {
-      "name": "タモロコ",
-      "slug": "common_moroko",
+      "name": "ウナギ",
+      "slug": "japanese_eel",
       "required": 3
     },
     {
-      "name": "シイラ",
-      "slug": "mahi_mahi",
-      "required": 1
-    },
-    {
-      "name": "カワヤツメ",
-      "slug": "japanese_lamprey",
+      "name": "ヤマメ",
+      "slug": "yamame",
       "required": 2
     },
     {
-      "name": "ヒラメ",
-      "slug": "left_eyes_flounder",
+      "name": "カワハギ",
+      "slug": "threadsail_filefish",
       "required": 1
+    },
+    {
+      "name": "タナゴ",
+      "slug": "bitterling",
+      "required": 3
     }
   ],
   "weekly": [
