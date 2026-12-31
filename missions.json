@@ -1,32 +1,32 @@
 {
-  "updatedAt": "2026-12-31",
-  "dailyEnd": "1798750800000",
+  "updatedAt": "2027-01-01",
+  "dailyEnd": "1798837200000",
   "weeklyEnd": "1799010000000",
   "daily": [
     {
-      "name": "レッドテールキャットフィッシュ",
-      "slug": "redtail_catfish",
-      "required": 1
-    },
-    {
-      "name": "ウナギ",
-      "slug": "japanese_eel",
-      "required": 3
-    },
-    {
-      "name": "ヤマメ",
-      "slug": "yamame",
+      "name": "エンゼルフィッシュ",
+      "slug": "freshwater_angelfish",
       "required": 2
     },
     {
-      "name": "カワハギ",
-      "slug": "threadsail_filefish",
+      "name": "カワヒメマス",
+      "slug": "grayling",
+      "required": 2
+    },
+    {
+      "name": "シーラカンス",
+      "slug": "coelacanth",
       "required": 1
     },
     {
-      "name": "タナゴ",
-      "slug": "bitterling",
+      "name": "ジャワメダカ",
+      "slug": "javanese_ricefish",
       "required": 3
+    },
+    {
+      "name": "ハリセンボン",
+      "slug": "porcupinefish",
+      "required": 1
     }
   ],
   "weekly": [
