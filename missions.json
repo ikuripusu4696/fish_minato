@@ -1,31 +1,31 @@
 {
-  "updatedAt": "2027-01-01",
-  "dailyEnd": "1798837200000",
+  "updatedAt": "2027-01-02",
+  "dailyEnd": "1798923600000",
   "weeklyEnd": "1799010000000",
   "daily": [
     {
-      "name": "エンゼルフィッシュ",
-      "slug": "freshwater_angelfish",
-      "required": 2
-    },
-    {
-      "name": "カワヒメマス",
-      "slug": "grayling",
-      "required": 2
-    },
-    {
-      "name": "シーラカンス",
-      "slug": "coelacanth",
-      "required": 1
-    },
-    {
-      "name": "ジャワメダカ",
-      "slug": "javanese_ricefish",
+      "name": "モツゴ",
+      "slug": "stone_moroko",
       "required": 3
     },
     {
-      "name": "ハリセンボン",
-      "slug": "porcupinefish",
+      "name": "ディスカス",
+      "slug": "discus",
+      "required": 2
+    },
+    {
+      "name": "ライギョ",
+      "slug": "snakehead",
+      "required": 3
+    },
+    {
+      "name": "マダイ",
+      "slug": "sea_bream",
+      "required": 1
+    },
+    {
+      "name": "ブリ",
+      "slug": "japanese_amberjack",
       "required": 1
     }
   ],
